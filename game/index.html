@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall — Lantern Duels</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> EMBERFALL <small>Lantern Duels</small></div>
+    <div id="turn-banner">Round 1 · Your turn</div>
+    <div class="top-actions">
+      <button id="help-btn" type="button">? How to play <kbd>H</kbd></button>
+      <button id="sound-btn" type="button">♪ Sound on <kbd>M</kbd></button>
+      <button id="restart-btn" type="button">↻ Restart</button>
+    </div>
+  </header>
+
+  <section id="table" aria-label="Duel table">
+    <div id="foe-row" class="hero-row"></div>
+    <div id="lanes" aria-label="Three shrine lanes"></div>
+    <div id="hero-row" class="hero-row"></div>
+    <div id="fx-layer" aria-hidden="true"></div>
+  </section>
+
+  <section id="hand-zone">
+    <div id="prompt">Choose a card, then choose a glowing lane.</div>
+    <div id="hand" aria-label="Your hand"></div>
+    <div id="controls">
+      <div id="ember-meter" aria-label="Ember energy"></div>
+      <button id="end-turn" type="button">End turn <kbd>Space</kbd></button>
+    </div>
+  </section>
+
+  <aside id="log-panel" aria-label="Duel log">
+    <h2>Duel log</h2>
+    <ol id="log"></ol>
+    <div id="legend">
+      <span class="fam ember">▲ Ember</span><span class="fam tide">● Tide</span>
+      <span class="fam grove">◆ Grove</span><span class="fam gale">✦ Gale</span>
+      <p>Ember burns Grove · Grove drinks Tide · Tide douses Ember.<br>
+      A favoured attacker deals <b>+1 damage</b>. Gale is wild and swift.</p>
+    </div>
+  </aside>
+
+  <div id="overlay" hidden></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
